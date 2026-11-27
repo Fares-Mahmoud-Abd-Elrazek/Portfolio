@@ -1,16 +1,34 @@
 const links = document.querySelectorAll(".nav-link");
+const sections = Array.from(links, link =>
+    document.querySelector(link.getAttribute("href"))
+).filter(Boolean);
 
-links.forEach(link => {
-    link.addEventListener("click", function() {
+function updateActiveLink() {
+    const activationPoint = window.innerHeight * 0.3;
+    let activeSection = sections[0];
 
-        links.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
+    sections.forEach(section => {
+        if (section.getBoundingClientRect().top <= activationPoint) {
+            activeSection = section;
+        }
     });
-});
+
+    links.forEach(link => {
+        const isActive = link.getAttribute("href") === `#${activeSection.id}`;
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+window.addEventListener("resize", updateActiveLink);
+updateActiveLink();
+
 const reveals = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver((entries) => {
@@ -40,6 +58,7 @@ reveals.forEach(item => {
 emailjs.init("Qy3d9M2ojpUlBbZy1");
 
 const contactForm = document.getElementById("contactForm");
+const messageSentToast = new bootstrap.Toast(document.getElementById("messageSentToast"));
 
 contactForm.addEventListener("submit", function(e) {
     e.preventDefault();
@@ -56,7 +75,7 @@ contactForm.addEventListener("submit", function(e) {
             templateParams
         )
         .then(function() {
-            alert("Message sent successfully!");
+            messageSentToast.show();
             contactForm.reset();
         })
         .catch(function(error) {

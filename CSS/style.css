@@ -528,6 +528,30 @@
         border-radius: 10px;
         color: #2DA8FF;
     }
+
+    .message-toast-container {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        z-index: 1090;
+    }
+
+    .message-toast {
+        color: #F5F7FF;
+        background-color: #050213;
+        border: 1px solid #9D4DFF;
+        box-shadow: 0 0 18px rgba(157, 77, 255, 0.4);
+    }
+
+    .message-toast .toast-header {
+        color: #2DA8FF;
+        background-color: rgba(157, 77, 255, 0.15);
+        border-bottom-color: rgba(157, 77, 255, 0.35);
+    }
+
+    .message-toast .toast-body {
+        color: #F5F7FF;
+    }
     
     #projects .btn {
         background-color: #9D4DFF !important;
