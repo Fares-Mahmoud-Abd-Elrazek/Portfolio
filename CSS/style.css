@@ -391,6 +391,7 @@
     }
     
     #skills .reveal,
+    #certificates .reveal,
     #projects .reveal {
         opacity: 0;
         transform: translateY(40px) scale(0.97);
@@ -398,6 +399,7 @@
     }
     
     #skills .reveal.active,
+    #certificates .reveal.active,
     #projects .reveal.active {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -469,6 +471,84 @@
         transform: translateY(-4px) scale(1.12);
     }
     /* end skills section */
+    /* start certification section */
+
+    #certificates {
+        background-color: #050213;
+        border-bottom: #9D4DFF 2px solid;
+    }
+
+    #certificates .certificate-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background-color: #050213;
+        border: 1px solid #9D4DFF;
+        border-radius: 12px;
+        color: #2DA8FF;
+        transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #certificates .certificate-card:hover {
+        transform: translateY(-8px);
+        border-color: #2DA8FF;
+        box-shadow: 0 12px 28px rgba(157, 77, 255, 0.4), 0 0 18px rgba(45, 168, 255, 0.18);
+    }
+
+    #certificates .certificate-thumb {
+        height: 230px;
+        overflow: hidden;
+        background: #0b0820;
+        border-bottom: 1px solid rgba(157, 77, 255, 0.45);
+    }
+
+    #certificates .certificate-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+    }
+
+    #certificates .certificate-card:hover .certificate-thumb img {
+        transform: scale(1.04);
+    }
+
+    #certificates .certificate-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    #certificates .certificate-title {
+        margin-bottom: 10px;
+        color: #2DA8FF;
+        font-size: 1.25rem;
+    }
+
+    #certificates .certificate-text {
+        flex: 1;
+        margin-bottom: 18px;
+        color: #F5F7FF;
+        line-height: 1.5;
+    }
+
+    #certificates .certificate-btn {
+        width: fit-content;
+        margin: 0 auto;
+        background-color: #9D4DFF;
+        border: none;
+        color: #050213;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #certificates .certificate-btn:hover {
+        background-color: #2DA8FF;
+        color: #050213;
+    }
+
+    /* end certification section */
     /* start projects section */
     
     #projects {
@@ -562,6 +642,7 @@
     
     @media (prefers-reduced-motion: reduce) {
         #skills .reveal,
+        #certificates .reveal,
         #projects .reveal {
             opacity: 1;
             transform: none;
